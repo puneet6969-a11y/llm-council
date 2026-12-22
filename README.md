@@ -47,14 +47,8 @@ Get your API key at [openrouter.ai](https://openrouter.ai/). Make sure to purcha
 Edit `backend/config.py` to customize the council:
 
 ```python
-COUNCIL_MODELS = [
-    "openai/gpt-5.1",
-    "google/gemini-3-pro-preview",
-    "anthropic/claude-sonnet-4.5",
-    "x-ai/grok-4",
-]
-
-CHAIRMAN_MODEL = "google/gemini-3-pro-preview"
+ECONOMY_COUNCIL = [...]   # connector default
+PREMIUM_COUNCIL = [...]   # web app, and the connector when asked
 ```
 
 ## Running the Application
@@ -79,9 +73,22 @@ npm run dev
 
 Then open http://localhost:5173 in your browser.
 
+## Use it from Claude (connector)
+
+`backend/mcp_server.py` is a remote MCP server with one tool, `ask_council`.
+
+1. Deploy as a web service (for example on Render):
+   - Build command: `uv sync --frozen`
+   - Start command: `uv run python -m backend.mcp_server`
+   - Environment variables: `OPENROUTER_API_KEY`, and `MCP_SECRET` (a random string of 24 or more letters and digits)
+2. In Claude, add a custom connector with the URL `https://<your-service>/<MCP_SECRET>/mcp`.
+3. Ask: "Ask the council: ...". Add "quick" to skip peer review, or "premium" for stronger models.
+
+The URL is the only lock, so treat it like a password, and set a credit limit on your OpenRouter key.
+
 ## Tech Stack
 
-- **Backend:** FastAPI (Python 3.10+), async httpx, OpenRouter API
+- **Backend:** FastAPI (Python 3.11+), async httpx, OpenRouter API
 - **Frontend:** React + Vite, react-markdown for rendering
 - **Storage:** JSON files in `data/conversations/`
 - **Package Management:** uv for Python, npm for JavaScript

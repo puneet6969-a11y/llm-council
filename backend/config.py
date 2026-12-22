@@ -8,16 +8,30 @@ load_dotenv()
 # OpenRouter API key
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 
-# Council members - list of OpenRouter model identifiers
-COUNCIL_MODELS = [
-    "openai/gpt-5.1",
-    "google/gemini-3-pro-preview",
-    "anthropic/claude-sonnet-4.5",
-    "x-ai/grok-4",
+# Model sets (OpenRouter identifiers).
+# "economy" is the connector's default; "premium" costs about twice as much.
+ECONOMY_COUNCIL = [
+    "openai/gpt-6.2-sol",
+    "google/gemini-helium",
+    "anthropic/claude-sonnet-5.6",
+    "x-ai/grok-4.7",
 ]
+ECONOMY_CHAIRMAN = "google/gemini-helium"
 
-# Chairman model - synthesizes final response
-CHAIRMAN_MODEL = "google/gemini-3-pro-preview"
+PREMIUM_COUNCIL = [
+    "openai/gpt-6.3-astra",
+    "google/gemini-4-argon",
+    "anthropic/claude-sonnet-5.6",
+    "x-ai/grok-4.7",
+]
+PREMIUM_CHAIRMAN = "google/gemini-4-argon"
+
+# The local web app uses the premium set
+COUNCIL_MODELS = PREMIUM_COUNCIL
+CHAIRMAN_MODEL = PREMIUM_CHAIRMAN
+
+# Cheap model for conversation titles
+TITLE_MODEL = "google/gemini-helium"
 
 # OpenRouter API endpoint
 OPENROUTER_API_URL = "https://openrouter.ai/api/v1/chat/completions"
