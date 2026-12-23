@@ -49,6 +49,7 @@ Edit `backend/config.py` to customize the council:
 ```python
 ECONOMY_COUNCIL = [...]   # connector default
 PREMIUM_COUNCIL = [...]   # web app, and the connector when asked
+FREE_COUNCIL = [...]      # connector, when asked for "free"
 ```
 
 ## Running the Application
@@ -82,7 +83,7 @@ Then open http://localhost:5173 in your browser.
    - Start command: `uv run python -m backend.mcp_server`
    - Environment variables: `OPENROUTER_API_KEY`, and `MCP_SECRET` (a random string of 24 or more letters and digits)
 2. In Claude, add a custom connector with the URL `https://<your-service>/<MCP_SECRET>/mcp`.
-3. Ask: "Ask the council: ...". Add "quick" to skip peer review, or "premium" for stronger models.
+3. Ask: "Ask the council: ...". Add "quick" to skip peer review, or "premium" for stronger models, or "free" for no-cost models (daily request limit; prompts may be logged, so send nothing confidential).
 
 The URL is the only lock, so treat it like a password, and set a credit limit on your OpenRouter key.
 

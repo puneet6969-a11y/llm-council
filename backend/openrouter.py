@@ -44,6 +44,9 @@ async def query_model(
             data = response.json()
             message = data['choices'][0]['message']
 
+            if not message.get('content'):
+                raise ValueError("empty reply")
+
             return {
                 'content': message.get('content'),
                 'reasoning_details': message.get('reasoning_details')

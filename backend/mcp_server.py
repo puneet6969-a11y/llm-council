@@ -29,23 +29,32 @@ def _short(model: str) -> str:
 
 
 @mcp.tool()
-async def ask_council(question: str, quick: bool = False, premium: bool = False) -> str:
+async def ask_council(question: str, quick: bool = False, premium: bool = False,
+                      free: bool = False) -> str:
     """Ask several AI models a question and get one combined answer.
 
-    Each call costs real money on OpenRouter and can take a few minutes, so
-    use it only when the user asks for the council or a second opinion.
+    Calls cost real money on OpenRouter unless free is set, and can take a few
+    minutes, so use it only when the user asks for the council or a second opinion.
     The models see only `question`, so include all the context they need.
 
     Args:
         question: The full, self-contained question.
         quick: Skip the peer review (cheaper and faster).
         premium: Use the stronger, more expensive models. Set only if the user asks.
+        free: Use free models (daily request limit, prompts may be logged).
+            Set only if the user asks. Never send confidential material.
     """
     if not config.OPENROUTER_API_KEY:
         raise ToolError("OPENROUTER_API_KEY is not set on the server.")
 
-    models = config.PREMIUM_COUNCIL if premium else config.ECONOMY_COUNCIL
-    chairman = config.PREMIUM_CHAIRMAN if premium else config.ECONOMY_CHAIRMAN
+    if free and premium:
+        raise ToolError("Choose either free or premium, not both.")
+    if free:
+        models, chairman = config.FREE_COUNCIL, config.FREE_CHAIRMAN
+    elif premium:
+        models, chairman = config.PREMIUM_COUNCIL, config.PREMIUM_CHAIRMAN
+    else:
+        models, chairman = config.ECONOMY_COUNCIL, config.ECONOMY_CHAIRMAN
 
     answers = await council.stage1_collect_responses(question, models, STAGE1_TIMEOUT)
     if not answers:

@@ -49,6 +49,16 @@ class CouncilToolTests(unittest.IsolatedAsyncioTestCase):
         await mcp_server.ask_council("q", quick=True, premium=True)
         self.assertEqual(self.calls, config.PREMIUM_COUNCIL + [config.PREMIUM_CHAIRMAN])
 
+    async def test_free_uses_only_free_models(self):
+        await mcp_server.ask_council("q", free=True)
+        self.assertEqual(len(self.calls), 9)
+        self.assertTrue(all(m.endswith(":free") for m in self.calls))
+
+    async def test_free_and_premium_together_is_an_error(self):
+        with self.assertRaisesRegex(ToolError, "not both"):
+            await mcp_server.ask_council("q", free=True, premium=True)
+        self.assertEqual(self.calls, [])
+
     async def test_reports_missing_model(self):
         self.down = {"x-ai/grok-4.7"}
         out = await mcp_server.ask_council("q", quick=True)

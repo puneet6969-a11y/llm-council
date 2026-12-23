@@ -26,6 +26,16 @@ PREMIUM_COUNCIL = [
 ]
 PREMIUM_CHAIRMAN = "google/gemini-4-argon"
 
+# No per-token charge, but OpenRouter caps requests per day and the list changes
+# often. Some providers log prompts, so don't send confidential material.
+FREE_COUNCIL = [
+    "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "google/gemma-4-31b-it:free",
+    "prime-intellect/intellect-4:free",
+    "nvidia/nemotron-3.5-lightning:free",
+]
+FREE_CHAIRMAN = "nvidia/nemotron-3-ultra-550b-a55b:free"
+
 # The local web app uses the premium set
 COUNCIL_MODELS = PREMIUM_COUNCIL
 CHAIRMAN_MODEL = PREMIUM_CHAIRMAN
